@@ -630,7 +630,7 @@ function renderSim(box){
   const fr = $('.simframe', box), btn = $('[data-simopen]', box);
   btn.onclick = () => {
     if (fr.innerHTML){ fr.innerHTML = ''; btn.textContent = UI.simOpen; return; }
-    fr.innerHTML = `<iframe src="${simSrc(f)}" title="${esc(S.title)}" allow="fullscreen"></iframe>`;
+    fr.innerHTML = `<iframe src="${simSrc(f)}" title="${esc(S.title)}" allow="fullscreen" data-duration="${+S.duration || 240}"></iframe>`;   // td-gate: counts data-duration / 2 → 2 min per simulation
     btn.textContent = UI.simClose; fr.scrollIntoView({ behavior:'smooth', block:'start' });
   };
 }
